@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import http, { type IncomingMessage, type ServerResponse } from 'node:http';
 import { Actor, log } from 'apify';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
+import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
 import { createSubstackMcpServer } from './mcpServer.js';
 import { fetchSubstackPublicationPosts } from './substack.js';
@@ -34,7 +35,8 @@ export async function startStandbySubstackMcpServer(options?: {
   allowPrivateHosts?: boolean;
   chargeFn?: (count: number, requestId?: string) => Promise<{ chargedCount: number; reason?: string }>;
 }): Promise<{ httpServer: http.Server; port: number; close: () => Promise<void> }> {
-  const targetPort = options?.port ?? (Actor.config.get('standbyPort') || 8080);
+  const envPort = Number(process.env.PORT || process.env.ACTOR_WEB_SERVER_PORT || 0) || undefined;
+  const targetPort = options?.port ?? envPort ?? (Actor.config.get('standbyPort') || 8080);
   const chargeFn =
     options?.chargeFn ??
     (async (count: number, requestId?: string) => {
@@ -171,30 +173,69 @@ export async function runBatchSubstack(
   return summary;
 }
 
+/**
+ * Starts the local stdio MCP transport (default for Glama, Claude Desktop, Cursor, and self-hosted CLI).
+ */
+export async function startStdioMcpServer(options?: { allowPrivateHosts?: boolean }): Promise<void> {
+  const server = createSubstackMcpServer({ allowPrivateHosts: options?.allowPrivateHosts ?? process.env.ALLOW_PRIVATE_FETCH === 'true' });
+  const transport = new StdioServerTransport();
+  const shutdown = async () => {
+    try { await transport.close(); } catch {}
+    try { await server.close(); } catch {}
+    process.exit(0);
+  };
+  process.once('SIGINT', () => void shutdown());
+  process.once('SIGTERM', () => void shutdown());
+  await server.connect(transport);
+}
+
 async function main(): Promise<void> {
-  await Actor.init();
-  const isStandby = process.env.APIFY_META_ORIGIN === 'STANDBY' || process.env.MCP_STANDBY_MODE === 'true';
-  if (isStandby) {
+  const isExplicitStdio = process.argv.includes('--stdio') || process.env.MCP_TRANSPORT === 'stdio';
+  const isExplicitHttp =
+    process.argv.includes('--http') ||
+    process.env.APIFY_META_ORIGIN === 'STANDBY' ||
+    process.env.MCP_STANDBY_MODE === 'true' ||
+    process.env.MCP_TRANSPORT === 'http';
+  const isApifyBatch =
+    process.argv.includes('--batch') ||
+    process.env.APIFY_IS_AT_HOME === '1' ||
+    Boolean(process.env.APIFY_ACTOR_RUN_ID);
+
+  const useStdio = isExplicitStdio || (!isExplicitHttp && !isApifyBatch);
+  if (useStdio) {
+    await startStdioMcpServer();
+    return;
+  }
+
+  const inApifyCloud = process.env.APIFY_IS_AT_HOME === '1' || process.env.APIFY_META_ORIGIN === 'STANDBY';
+  if (inApifyCloud || isApifyBatch) {
+    await Actor.init();
+  }
+
+  if (isExplicitHttp) {
     const standby = await startStandbySubstackMcpServer();
-    log.info('Substack Newsletter Intel running in Standby MCP mode', { port: standby.port });
+    log.info('Standby Streamable HTTP MCP server listening', { port: standby.port, path: '/mcp' });
     const shutdown = async () => {
       await standby.close();
-      await Actor.exit();
+      if (inApifyCloud) await Actor.exit();
     };
     process.once('SIGINT', () => void shutdown());
     process.once('SIGTERM', () => void shutdown());
     return;
   }
+
   try {
     const rawInput = await Actor.getInput();
-    const summary = await runBatchSubstack(rawInput, process.env.ALLOW_PRIVATE_FETCH === 'true');
-    log.info('Batch Substack extraction finished', summary);
+    const summary = await runBatchSubstack(rawInput ?? {}, process.env.ALLOW_PRIVATE_FETCH === 'true');
+    log.info('Batch run finished', summary);
   } finally {
     await Actor.exit();
   }
 }
 
-const isEntrypoint = process.argv[1]?.endsWith('main.js') || process.argv[1]?.endsWith('main.ts');
+const isEntrypoint = Boolean(
+  process.argv[1] && (process.argv[1].endsWith('main.js') || process.argv[1].endsWith('main.ts'))
+);
 if (isEntrypoint) {
   main().catch((err) => {
     console.error(err);

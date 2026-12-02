@@ -80,3 +80,25 @@ Point Claude Desktop, Cursor, Windsurf, or any Streamable HTTP MCP client at:
 - **Can it bypass paid Substack paywalls?** No. It extracts public archive metadata, previews, and engagement signals without bypassing publisher access controls.
 - **Local CLI Skill ($15.00 on Agensi):** [https://www.agensi.io/skills/substack-newsletter-archive-engagement-intel](https://www.agensi.io/skills/substack-newsletter-archive-engagement-intel)
 - **Full Caliber Foundry MCP Catalog:** [https://caliberfoundry.com/mcp/](https://caliberfoundry.com/mcp/)
+
+## Self-Hosted & Local stdio Mode (Glama / Claude Desktop / Cursor)
+
+Running without Apify runtime environment variables automatically starts standard MCP `stdio` transport:
+
+```json
+{
+  "mcpServers": {
+    "substack-newsletter-posts-intel-mcp": {
+      "command": "node",
+      "args": ["dist/src/main.js", "--stdio"]
+    }
+  }
+}
+```
+
+Or run via Docker directly over `stdio` or standalone HTTP (`--http`, `PORT=8080`):
+
+```bash
+docker build -t caliberfoundry/substack-newsletter-posts-intel-mcp .
+docker run -i --rm caliberfoundry/substack-newsletter-posts-intel-mcp
+```
