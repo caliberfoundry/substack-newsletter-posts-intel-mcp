@@ -1,6 +1,7 @@
 # Substack Newsletter Posts Scraper & Engagement Extractor (MCP)
 
 [![M8ven Score](https://m8ven.ai/badge/mcp/caliberfoundry-substack-newsletter-posts-intel-mcp-kzzcqu?v=6d55776ecadb376a93d0a88c2e359cdd)](https://m8ven.ai/mcp/caliberfoundry/substack-newsletter-posts-intel-mcp?s=readme)
+[![caliberfoundry/substack-newsletter-posts-intel-mcp MCP server](https://glama.ai/mcp/servers/caliberfoundry/substack-newsletter-posts-intel-mcp/badges/score.svg)](https://glama.ai/mcp/servers/caliberfoundry/substack-newsletter-posts-intel-mcp)
 
 Substack Newsletter Scraper, Archive Extractor & Paywall Analytics MCP. Built by **Caliber Foundry** (`https://caliberfoundry.com/`) with dual **Apify Batch Actor** + real-time **Apify Standby Server Actor (`/mcp`)** support, **Pay-Per-Event** billing (`$0` start fee), and RFC 6890 SSRF protection.
 
