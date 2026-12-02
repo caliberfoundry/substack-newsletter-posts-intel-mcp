@@ -1,0 +1,11 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Substack Newsletter Intelligence Results",
+  "properties": {
+    "posts": {
+      "type": "string",
+      "title": "Substack Posts & Engagement Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

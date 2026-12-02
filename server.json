@@ -1,0 +1,35 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.caliberfoundry/substack-newsletter-posts-intel-mcp",
+  "title": "Substack Newsletter, Posts & Engagement Intel",
+  "description": "Extract Substack newsletter posts, paywall ratios & engagement across any publication.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/caliberfoundry/substack-newsletter-posts-intel-mcp",
+  "repository": {
+    "url": "https://github.com/caliberfoundry/substack-newsletter-posts-intel-mcp",
+    "source": "github",
+    "id": "1480563503"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://caliberfoundry--substack-newsletter-posts-intel-mcp.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token prefixed with Bearer (e.g. Bearer apify_api_...)",
+          "value": "Bearer {apify_api_token}",
+          "isRequired": true,
+          "isSecret": true,
+          "variables": {
+            "apify_api_token": {
+              "description": "Your Apify API token from https://console.apify.com/settings/integrations",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

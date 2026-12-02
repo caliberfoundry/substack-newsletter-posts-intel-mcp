@@ -1,0 +1,14 @@
+{
+  "pricingModel": "PAY_PER_EVENT",
+  "minimalMaxTotalChargeUsd": 0.01,
+  "pricingPerEvent": {
+    "actorChargeEvents": {
+      "post-extracted": {
+        "eventTitle": "Substack Post Metadata & Engagement Extracted",
+        "eventDescription": "Charged once per newsletter post extracted with audience/paywall tier, likes, comments, restacks, and wordcount.",
+        "eventPriceUsd": 0.002,
+        "isPrimary": true
+      }
+    }
+  }
+}

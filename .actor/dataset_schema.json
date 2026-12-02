@@ -1,0 +1,57 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "publicationUrl": { "type": "string" },
+      "postId": { "type": ["string", "integer", "null"] },
+      "title": { "type": "string" },
+      "subtitle": { "type": ["string", "null"] },
+      "slug": { "type": ["string", "null"] },
+      "canonicalUrl": { "type": "string" },
+      "postType": { "type": ["string", "null"] },
+      "audience": { "type": ["string", "null"] },
+      "isPaidOnly": { "type": "boolean" },
+      "reactionCount": { "type": ["integer", "null"] },
+      "commentCount": { "type": ["integer", "null"] },
+      "restacks": { "type": ["integer", "null"] },
+      "wordcount": { "type": ["integer", "null"] },
+      "publishedAt": { "type": "string" },
+      "extractedAt": { "type": "string" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Substack Posts & Engagement Overview",
+      "transformation": {
+        "fields": [
+          "publicationUrl",
+          "title",
+          "audience",
+          "isPaidOnly",
+          "reactionCount",
+          "commentCount",
+          "restacks",
+          "wordcount",
+          "publishedAt",
+          "canonicalUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "publicationUrl": { "label": "Publication", "format": "text" },
+          "title": { "label": "Title", "format": "text" },
+          "audience": { "label": "Audience", "format": "text" },
+          "isPaidOnly": { "label": "Paywalled", "format": "boolean" },
+          "reactionCount": { "label": "Likes", "format": "number" },
+          "commentCount": { "label": "Comments", "format": "number" },
+          "restacks": { "label": "Restacks", "format": "number" },
+          "wordcount": { "label": "Words", "format": "number" },
+          "publishedAt": { "label": "Published", "format": "date" },
+          "canonicalUrl": { "label": "Post URL", "format": "link" }
+        }
+      }
+    }
+  }
+}
