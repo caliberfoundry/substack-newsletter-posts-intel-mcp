@@ -1,8 +1,8 @@
 {
   "actorSpecification": 1,
   "name": "substack-newsletter-posts-intel-mcp",
-  "title": "Substack Newsletter, Posts & Engagement Intel",
-  "description": "Extracts Substack newsletter archives, post engagement metrics (reactions, comments, restacks, wordcount), and paywall ratios across custom and *.substack.com domains with Standby /mcp support.",
+  "title": "Substack Newsletter Posts Scraper & Engagement Extractor (MCP)",
+  "description": "Scrape Substack newsletter archives (`*.substack.com` and custom domains) with cursor pagination and RSS XML fallback. Extract paywall tiers, reaction counts, comments, restacks, wordcount, and free-vs-paid ratios. Zero browser, Standby /mcp.",
   "version": "1.0",
   "buildTag": "latest",
   "usesStandbyMode": true,

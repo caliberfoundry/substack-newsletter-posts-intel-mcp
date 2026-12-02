@@ -6,24 +6,31 @@
     "publications": {
       "title": "Substack Publication URLs or Slugs",
       "type": "array",
-      "description": "Custom Substack domains or *.substack.com URLs (for example https://www.lennysnewsletter.com, https://pragmaticengineer.substack.com).",
+      "description": "Substack publication URLs or domains (e.g. [\"https://www.lennysnewsletter.com\"]).",
       "editor": "stringList",
       "minItems": 1,
       "maxItems": 100,
-      "default": ["https://www.lennysnewsletter.com"],
-      "prefill": ["https://www.lennysnewsletter.com"]
+      "default": [
+        "https://www.lennysnewsletter.com"
+      ],
+      "prefill": [
+        "https://www.lennysnewsletter.com"
+      ]
     },
     "sort": {
       "title": "Archive Sort Order",
       "type": "string",
-      "description": "Archive API sort mode: new (latest) or top (highest engagement).",
-      "enum": ["new", "top"],
+      "description": "Archive sort order: \"new\" (chronological) or \"top\" (most popular).",
+      "enum": [
+        "new",
+        "top"
+      ],
       "default": "new"
     },
     "maxPostsPerPublication": {
       "title": "Max Posts Per Publication",
       "type": "integer",
-      "description": "Maximum archive posts to extract per publication.",
+      "description": "Maximum archive posts to extract per publication (1-100).",
       "default": 10,
       "prefill": 10,
       "minimum": 1,
@@ -32,11 +39,13 @@
     "timeoutMs": {
       "title": "HTTP Timeout per Request (ms)",
       "type": "integer",
-      "description": "Timeout per API/RSS request in milliseconds.",
+      "description": "Per-request timeout in milliseconds (1000-30000).",
       "default": 10000,
       "minimum": 1000,
       "maximum": 30000
     }
   },
-  "required": ["publications"]
+  "required": [
+    "publications"
+  ]
 }

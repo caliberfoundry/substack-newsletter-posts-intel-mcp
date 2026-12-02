@@ -20,7 +20,7 @@ export function createSubstackMcpServer(options?: McpServerOptions): McpServer {
     'analyze_substack_publication',
     {
       title: 'Analyze Substack Publication Paywall & Engagement',
-      description: 'Computes paywall ratio, average likes, comments, and wordcount for any custom or *.substack.com publication.',
+      description: 'Use to benchmark a Substack newsletter at the publication level. Returns free-vs-paid paywall percentage, average reaction_count, comment_count, wordcount, and top recent titles.',
       inputSchema: {
         publication: z.string().min(2).describe('Publication URL or slug (e.g. https://www.lennysnewsletter.com).'),
         sampleSize: z.number().int().min(3).max(50).optional().default(15).describe('Recent posts to sample.'),
@@ -48,7 +48,7 @@ export function createSubstackMcpServer(options?: McpServerOptions): McpServer {
     'extract_substack_posts',
     {
       title: 'Extract Substack Archive Posts & Engagement',
-      description: 'Extracts Substack archive posts with audience/paywall tier, likes, comments, restacks, wordcount, and canonical URLs.',
+      description: 'Use to scrape individual archive posts from any *.substack.com or custom Substack domain, including audience/paywall tier, likes, comments, restacks, wordcount, publish date, and canonical URL.',
       inputSchema: {
         publication: z.string().min(2).describe('Publication URL or slug.'),
         sort: z.enum(['new', 'top']).optional().default('new').describe('Sort order (new or top).'),
